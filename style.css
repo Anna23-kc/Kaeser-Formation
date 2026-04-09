@@ -1,0 +1,147 @@
+:root {
+    --kaeser-blue: #00458a;
+    --kaeser-light-blue: #e3f2fd;
+    --accent-color: #3498db;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --text-dark: #2c3e50;
+    --bg-light: #f4f7f9;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.main-wrapper {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+/* Conteneur Principal */
+.quiz-container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+h2 {
+    color: var(--kaeser-blue);
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Champs de saisie */
+input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* Boutons */
+button {
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn-primary {
+    background: var(--kaeser-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #003366;
+    transform: translateY(-2px);
+}
+
+/* Boutons de réponses (QCM) */
+#options-container button {
+    background: white;
+    border: 2px solid #edf2f7;
+    color: var(--text-dark);
+    text-align: left;
+    padding-left: 20px;
+}
+
+#options-container button.selected {
+    background: var(--kaeser-light-blue);
+    border-color: var(--kaeser-blue);
+    color: var(--kaeser-blue);
+}
+
+/* Menu de formation */
+.menu-grid button {
+    background: #fff;
+    border: 2px solid var(--kaeser-light-blue);
+    color: var(--kaeser-blue);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.menu-grid button:hover {
+    background: var(--kaeser-light-blue);
+}
+
+/* Barre de progression */
+#progress-bar-container {
+    display: flex;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-segment {
+    flex-grow: 1;
+    transition: background 0.5s ease;
+}
+
+.active-seg {
+    background: var(--kaeser-blue);
+}
+
+/* Récapitulatif Final */
+.recap-item {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    text-align: left;
+    border-left: 6px solid var(--kaeser-blue);
+}
+
+.text-correct { color: var(--success); }
+.text-wrong { color: var(--danger); }
+
+.hidden { display: none !important; }

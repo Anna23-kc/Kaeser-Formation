@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme KAESER - Indus N2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div id="auth-screen" class="quiz-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Kaeser_Logo.svg/1200px-Kaeser_Logo.svg.png" alt="Kaeser" style="width:150px; margin-bottom:20px;">
+            <h2>Accès Formation</h2>
+            <input type="text" id="access-code" placeholder="Code (ex: INDUS2)">
+            <button class="btn-primary" onclick="verifierCode()">Valider</button>
+            <p id="error-msg" class="text-wrong hidden">Code invalide !</p>
+        </div>
+
+        <div id="form-stagiaire" class="quiz-container hidden">
+            <h3>Fiche d'identification</h3>
+            <div class="input-group">
+                <input type="text" id="nom" placeholder="Nom">
+                <input type="text" id="prenom" placeholder="Prénom">
+                <input type="text" id="societe" placeholder="Société">
+                <input type="text" id="fonction" placeholder="Fonction / Service">
+                <input type="number" id="experience" placeholder="Années d'expérience">
+            </div>
+            <button class="btn-primary" onclick="validerStagiaire()">Accéder au menu</button>
+        </div>
+
+        <div id="menu-screen" class="quiz-container hidden">
+            <h2 id="nom-formation"></h2>
+            <div class="menu-grid">
+                <button onclick="lancerQuiz('preFormation')">📝 Questionnaire Pré-Formation</button>
+                <button onclick="lancerQuiz('postFormation')">🎓 Post-Formation</button>
+                <button onclick="lancerQuiz('evaluation')">⭐ Satisfaction Formateur</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div id="progress-bar-container"></div>
+            <div class="quiz-container">
+                <div id="quiz-box">
+                    <h3 id="type-quiz-label" style="color: #3498db; margin-bottom: 10px;"></h3>
+                    <h2 id="question-texte"></h2>
+                    <div id="options-container"></div>
+                    <div id="input-libre-container" style="display:none;">
+                        <textarea id="reponse-libre" placeholder="Écrivez votre réponse ici..."></textarea>
+                    </div>
+                    <button id="next-btn" onclick="enregistrerEtSuivant()">Continuer →</button>
+                </div>
+
+                <div id="resultat-final" class="hidden">
+                    <h2>Quiz Terminé</h2>
+                    <div id="recapitulatif"></div>
+                    <button class="btn-primary" onclick="retourAuMenu()">Retour au menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
